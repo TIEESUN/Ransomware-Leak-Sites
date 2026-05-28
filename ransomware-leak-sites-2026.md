@@ -1,28 +1,13 @@
 # Ransomware Group Leak Sites — 2026
 
 A tracking list of ransomware / data-extortion group leak sites and infrastructure
-posted by **[@fbgwls245](https://x.com/fbgwls245)** (Bitshadow) on X during **2026**.
 
 > ⚠️ **For defensive / threat-intelligence research only.** These are live criminal
 > infrastructure addresses. Do not visit them on a normal machine or network.
 > Most `.onion` addresses require Tor.
 
-**Source of URLs:** [@fbgwls245](https://x.com/fbgwls245) tweets, aggregated via the
-[TweetFeed](https://github.com/0xDanielLopez/TweetFeed) IOC dataset.
-**Group attribution cross-checked with:** [ransomware.live](https://www.ransomware.live/groups).
 
 **Last updated:** 2026-05-27
-
----
-
-## How to read this table
-
-- **First seen** — earliest date this URL appeared in a 2026 @fbgwls245 post.
-- **Group** — ransomware/extortion group the site belongs to. Entries marked
-  `⚠️ unverified` were matched by onion-prefix / timing and still need a human to
-  confirm against the original tweet.
-- **Site / URL** — the leak site, chat server, or mirror.
-- **Source tweet** — the @fbgwls245 post the URL came from.
 
 ---
 
@@ -85,56 +70,3 @@ posted by **[@fbgwls245](https://x.com/fbgwls245)** (Bitshadow) on X during **20
 | ⚠️ unverified | `http://odaygplp3zhyx7zl45egetl6dzc4reduisnoyym34rjdmaryfaz5doqd.onion` | 2026-05-27 | [link](https://x.com/fbgwls245/status/2059600515651281297) |
 
 ---
-
-## Notes & caveats
-
-- **Group attribution is the hard part.** The IOC feed only stores the *URL* —
-  the group name lives in the original tweet text. Confirmed entries above were
-  matched against [ransomware.live](https://www.ransomware.live/groups) (which
-  lists onion FQDNs per group) and against the @fbgwls245 posts that surfaced in
-  search. Entries marked `⚠️ unverified` need someone to open the source tweet
-  and read the group name.
-- Some groups run **multiple sites** (a blog/DLS, a chat/negotiation server, and
-  mirrors). These are listed as separate rows.
-- Onion addresses **rotate frequently** — a group may appear several times in
-  2026 with different addresses (e.g. BravoX, Payload).
-- `0APT` was assessed by multiple threat-intel firms as **fraudulent** (fabricated
-  victims); it is included because @fbgwls245 posted it, not as an endorsement.
-
-## To verify an `⚠️ unverified` row
-
-1. Open the **Source tweet** link.
-2. Read the group name in the tweet text (usually `New <GROUP> #Ransomware Leak Site`).
-3. Replace `⚠️ unverified` in the **Group** column with the confirmed name.
-4. Optionally cross-check at `https://www.ransomware.live/group/<name>`.
-
----
-
-## Suggested repository layout
-
-```
-ransomware-leak-sites/
-├── README.md                       # project intro + usage warning
-├── 2026/
-│   └── ransomware-leak-sites-2026.md   # this file
-├── scripts/
-│   └── update.py                    # pull new @fbgwls245 IOCs, append rows
-└── CONTRIBUTING.md                  # how to verify/add entries
-```
-
-### Keeping it updated
-
-The cleanest automated source is the
-[TweetFeed](https://github.com/0xDanielLopez/TweetFeed) dataset, which already
-parses @fbgwls245's posts into CSV. A simple update job would:
-
-1. Download `year.csv` from TweetFeed.
-2. Filter rows where `user == fbgwls245`, `type == url`, tag contains `ransomware`,
-   and date is in the current year.
-3. Diff against the existing table and append any new URLs as `⚠️ unverified` rows.
-4. Open a PR for a human to fill in the group names.
-
----
-
-*Compiled 2026-05-27. URLs from @fbgwls245 via TweetFeed; attribution via ransomware.live.
-This list exists for defensive research and is not affiliated with the account owner.*
